@@ -40,6 +40,7 @@ We use *breaking* word for marking changes that are not backward compatible (rel
 ### Fixed
 
 - [#298](https://github.com/thanos-io/kube-thanos/pull/298) Use `kubernetes.io/os` instead of `beta.kubernetes.io/os` which has been deprecated since Kubernetes v1.14.
+- [#336](https://github.com/thanos-io/kube-thanos/pull/336) Ruler: only add the `reloader` endpoint to the ServiceMonitor when the configmap-reloader sidecar is deployed.
 
 
 ## [v0.27.0](https://github.com/thanos-io/kube-thanos/tree/v0.27.0) (2022-07-07)

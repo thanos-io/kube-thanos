@@ -69,6 +69,8 @@ local defaults = {
 
 function(params) {
   local tr = self,
+  // The configmap-reloader sidecar is only deployed when there is something to watch.
+  local reloaderEnabled = std.length(tr.config.rulesConfig) > 0 || std.length(tr.config.extraVolumeMounts) > 0 || tr.config.alertmanagerConfigFile != {} || tr.config.remoteWriteConfigFile != {},
 
   // Combine the defaults and the passed params to make the component's config.
   config:: defaults + params,
@@ -299,7 +301,7 @@ function(params) {
             securityContext: tr.config.securityContext,
             containers: [c] +
                         (
-                          if std.length(tr.config.rulesConfig) > 0 || std.length(tr.config.extraVolumeMounts) > 0 || tr.config.alertmanagerConfigFile != {} || tr.config.remoteWriteConfigFile != {} then [
+                          if reloaderEnabled then [
                             reloadContainer,
                           ] else []
                         ),
@@ -395,8 +397,11 @@ function(params) {
             targetLabel: 'instance',
           }],
         },
-        { port: 'reloader' },
-      ],
+      ] + (
+        if reloaderEnabled then [
+          { port: 'reloader' },
+        ] else []
+      ),
     },
   },
 }
