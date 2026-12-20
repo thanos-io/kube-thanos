@@ -134,7 +134,11 @@ function(params) {
           '--log.format=' + tr.config.logFormat,
           '--grpc-address=0.0.0.0:%d' % tr.config.ports.grpc,
           '--http-address=0.0.0.0:%d' % tr.config.ports.http,
-          '--objstore.config=$(OBJSTORE_CONFIG)',
+        ] + (
+          if tr.config.objectStorageConfig != null then [
+            '--objstore.config=$(OBJSTORE_CONFIG)',
+          ] else []
+        ) + [
           '--data-dir=/var/thanos/rule',
           '--label=rule_replica="$(NAME)"',
           '--alert.label-drop=rule_replica',
@@ -169,10 +173,15 @@ function(params) {
         ),
       env: [
         { name: 'NAME', valueFrom: { fieldRef: { fieldPath: 'metadata.name' } } },
-        { name: 'OBJSTORE_CONFIG', valueFrom: { secretKeyRef: {
-          key: tr.config.objectStorageConfig.key,
-          name: tr.config.objectStorageConfig.name,
-        } } },
+      ] + (
+        if tr.config.objectStorageConfig != null then [{
+          name: 'OBJSTORE_CONFIG',
+          valueFrom: { secretKeyRef: {
+            key: tr.config.objectStorageConfig.key,
+            name: tr.config.objectStorageConfig.name,
+          } },
+        }] else []
+      ) + [
         {
           // Inject the host IP to make configuring tracing convenient.
           name: 'HOST_IP_ADDRESS',
