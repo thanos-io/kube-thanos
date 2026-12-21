@@ -40,6 +40,7 @@ We use *breaking* word for marking changes that are not backward compatible (rel
 ### Fixed
 
 - [#298](https://github.com/thanos-io/kube-thanos/pull/298) Use `kubernetes.io/os` instead of `beta.kubernetes.io/os` which has been deprecated since Kubernetes v1.14.
+- [#337](https://github.com/thanos-io/kube-thanos/pull/337) Ruler: allow `objectStorageConfig` to be `null` so a stateless Ruler can be deployed without object storage.
 
 
 ## [v0.27.0](https://github.com/thanos-io/kube-thanos/tree/v0.27.0) (2022-07-07)
