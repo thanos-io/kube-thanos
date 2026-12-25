@@ -68,6 +68,9 @@ local c = t.compact(commonConfig {
   serviceMonitor: true,
   disableDownsampling: true,
   deduplicationReplicaLabels: super.replicaLabels,  // reuse same labels for deduplication
+  // Prometheus HA replicas do not produce identical samples, so the default
+  // naive deduplication would lose data; use the penalty algorithm instead.
+  deduplicationFunc: 'penalty',
 });
 
 local cs = t.compactShards(commonConfig {

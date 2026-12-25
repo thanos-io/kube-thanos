@@ -19,6 +19,7 @@
   retentionResolution1h: '0d',
   compactConcurrency: 1,
   deduplicationReplicaLabels: [],
+  deduplicationFunc: '',
   deleteDelay: '48h',
   disableDownsampling: false,
   downsampleConcurrency: 1,

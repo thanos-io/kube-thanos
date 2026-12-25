@@ -14,6 +14,7 @@ function(params) {
   assert !std.objectHas(tc.config.volumeClaimTemplate, 'spec') || std.assertEqual(tc.config.volumeClaimTemplate.spec.accessModes, ['ReadWriteOnce']) : 'thanos compact PVC accessMode can only be ReadWriteOnce',
   assert std.isBoolean(tc.config.serviceMonitor),
   assert std.isArray(tc.config.deduplicationReplicaLabels),
+  assert std.isString(tc.config.deduplicationFunc),
 
   service: {
     apiVersion: 'v1',
@@ -78,6 +79,10 @@ function(params) {
             '--deduplication.replica-label=' + l
             for l in tc.config.deduplicationReplicaLabels
           ] else []
+      ) + (
+        if tc.config.deduplicationFunc != '' then
+          ['--deduplication.func=' + tc.config.deduplicationFunc]
+        else []
       ) + (
         if std.length(tc.config.tracing) > 0 then [
           '--tracing.config=' + std.manifestYamlDoc(
