@@ -36,6 +36,7 @@ We use *breaking* word for marking changes that are not backward compatible (rel
 - [#310](https://github.com/thanos-io/kube-thanos/pull/310) Ruler: Add host anti-affinity to ruler
 - [#313](https://github.com/thanos-io/kube-thanos/pull/313) Add per-container SecurityContext
 - [#330](https://github.com/thanos-io/kube-thanos/pull/330) Query: Add query url support to jsonnet library
+- [#339](https://github.com/thanos-io/kube-thanos/pull/339) Thanos Compact: add `deduplicationFunc` option and use `penalty` deduplication for Prometheus HA replicas in the `all.jsonnet` example.
 
 ### Fixed
 

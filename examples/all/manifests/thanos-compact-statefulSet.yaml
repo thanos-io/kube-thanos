@@ -58,6 +58,7 @@ spec:
         - --downsampling.disable
         - --deduplication.replica-label=prometheus_replica
         - --deduplication.replica-label=rule_replica
+        - --deduplication.func=penalty
         - |-
           --tracing.config="config":
             "sampler_param": 2
